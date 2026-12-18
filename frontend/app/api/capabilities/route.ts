@@ -24,6 +24,9 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   const descriptor = await buildCapabilitiesDescriptor();
   return NextResponse.json(descriptor, {
-    headers: { "Cache-Control": CAPABILITIES_CACHE_CONTROL },
+    headers: {
+      "Cache-Control": CAPABILITIES_CACHE_CONTROL,
+      "Content-Type": "application/json; charset=utf-8",
+    },
   });
 }
