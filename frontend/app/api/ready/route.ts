@@ -30,7 +30,7 @@ interface ReadyResponse {
   rpc: DependencyStatus;
   persona: DependencyStatus;
   app_version?: string;
-  deployment_timestamp?: number;
+  deploymentTimestamp?: number;
 }
 
 async function checkRpc(): Promise<DependencyStatus> {
@@ -151,7 +151,7 @@ export async function GET() {
 
   // Add app version from environment (will be set during deployment)
   body.app_version = process.env.NEXT_PUBLIC_APP_VERSION ?? "dev";
-  body.deployment_timestamp = Date.now();
+  body.deploymentTimestamp = Date.now();
 
   return NextResponse.json(body, { status: ready ? 200 : 503 });
 }
